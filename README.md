@@ -15,6 +15,7 @@ présentation institutionnelle de la société (`ICTMoonshot_Presentation_FR`).
 | `projets.html` | Projets de référence (REATIC, AFRIFIBER, FIBRE-3D, D²-MAP, ANSIE, ONEAD) + sécurité & conformité |
 | `a-propos.html` | Qui sommes-nous, vision, mission, méthode, relation client, valeurs, équipe, partenaires |
 | `contact.html` | Coordonnées, formulaire de contact, questions fréquentes |
+| `404.html` | Page d'erreur, servie automatiquement par GitHub Pages et Netlify |
 
 ## Charte graphique
 
@@ -49,8 +50,36 @@ assets/
 
 - **Aucune dépendance ni étape de build** : ouvrir `index.html` dans un navigateur suffit.
 - Pour un aperçu local avec un serveur : `npx http-server -p 8080 .`
-- Déploiement : déposer le dossier tel quel sur GitHub Pages, Netlify, Vercel ou un
-  hébergement mutualisé classique.
+
+## Mise en ligne
+
+### GitHub Pages (automatique)
+
+Le workflow `.github/workflows/deploy-pages.yml` publie le site à chaque push
+sur la branche par défaut. **Une seule manipulation est nécessaire, la première fois :**
+
+1. Ouvrir le dépôt sur GitHub → **Settings** → **Pages**
+2. Dans **Build and deployment**, choisir **Source : GitHub Actions**
+3. Relancer le workflow depuis l'onglet **Actions** (ou pousser un commit)
+
+Le site est alors servi sur `https://sahalrachid1994.github.io/site-web/`.
+L'URL exacte est aussi affichée à la fin de chaque exécution du workflow.
+
+### Autre hébergement
+
+Le site étant entièrement statique, le dossier se dépose tel quel sur Netlify,
+Vercel, Cloudflare Pages ou un hébergement mutualisé classique (FTP) —
+aucune commande de build à configurer.
+
+### Après la mise en ligne
+
+- **Nom de domaine** : pour un domaine propre (ex. `ict-moonshot.com`), l'ajouter dans
+  Settings → Pages → Custom domain, puis créer l'enregistrement DNS indiqué par GitHub.
+- **Partage sur les réseaux sociaux** : la balise `og:image` de chaque page utilise un
+  chemin relatif. Une fois l'adresse définitive connue, la remplacer par une URL complète
+  (`https://…/assets/img/logo-ict-moonshot.png`) pour que l'aperçu s'affiche correctement
+  sur LinkedIn ou WhatsApp.
+- **Page 404** : `404.html` est servie automatiquement par GitHub Pages et Netlify.
 
 ## Points d'attention
 

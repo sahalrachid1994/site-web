@@ -1,0 +1,49 @@
+# Publication du site statique sur GitHub Pages.
+#
+# Prérequis, à faire une seule fois dans le dépôt :
+#   Settings → Pages → Build and deployment → Source : « GitHub Actions »
+#
+# Ensuite, chaque push sur la branche par défaut met le site en ligne.
+name: Déployer sur GitHub Pages
+
+on:
+  push:
+    branches:
+      - claude/elegant-professional-website-yv0c4p
+      - main
+  workflow_dispatch:
+
+# Droits nécessaires au déploiement Pages.
+permissions:
+  contents: read
+  pages: write
+  id-token: write
+
+# Un seul déploiement à la fois ; les pushes suivants attendent leur tour
+# plutôt que d'annuler une mise en ligne en cours.
+concurrency:
+  group: pages
+  cancel-in-progress: false
+
+jobs:
+  deploy:
+    runs-on: ubuntu-latest
+    environment:
+      name: github-pages
+      url: ${{ steps.deployment.outputs.page_url }}
+    steps:
+      - name: Récupérer le dépôt
+        uses: actions/checkout@v4
+
+      - name: Configurer Pages
+        uses: actions/configure-pages@v5
+
+      # Le site est déjà statique : on téléverse la racine telle quelle.
+      - name: Préparer l'artefact
+        uses: actions/upload-pages-artifact@v3
+        with:
+          path: .
+
+      - name: Déployer
+        id: deployment
+        uses: actions/deploy-pages@v4
